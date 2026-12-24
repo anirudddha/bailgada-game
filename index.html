@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Bailgada Sharyat</title>
 <meta name="claude:search" content="A 3D bullock cart racing game set in rural Maharashtra. Race a pair of bulls against five rival carts through a season of five villages, from a misty riverbank to a night final, winning prize money for training, new bulls and cart decoration. Includes a time trial against your own ghost, a two-player split screen, Marathi race commentary and a prize ceremony, in third-person and first-person views. Also known as bailgada sharyat or bull cart racing game.">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Bailgada"><meta name="theme-color" content="#1d0f09">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@500;700&family=Mukta:wght@400;600&display=swap">
 <style>
 :root{--gulal:#d4145f;--saf:#ff7a12;--lime:#fff6e3;--soil:#2a1a12}
@@ -28,12 +29,11 @@ kbd{font:700 16px Khand,sans-serif;background:var(--lime);color:var(--soil);bord
 .h-stam{position:absolute;left:50%;bottom:24px;width:min(360px,44vw);transform:translateX(-50%);font-size:15px;text-align:center}
 .h-stam div{height:14px;border-radius:7px;background:#2a1a12cc;overflow:hidden}.h-stam i{display:block;height:100%;background:var(--saf);border-radius:7px}
 .h-msg{position:absolute;top:26%;width:100%;text-align:center;font:700 clamp(60px,13vw,150px)/1 Khand,sans-serif}
-#view{position:absolute;right:24px;top:56px;pointer-events:auto;font-size:18px;padding:2px 14px;min-height:44px;background:#2a1a12cc}
+#ctl{position:absolute;right:24px;top:56px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}#ctl button{pointer-events:auto;font-size:18px;padding:2px 14px;min-height:44px;background:#2a1a12cc}#ctl svg{display:none;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.tch{display:none}
 .h-toast{position:absolute;top:19%;width:100%;text-align:center;font:700 clamp(26px,4.4vw,46px)/1.1 Khand,sans-serif;opacity:0;transform:translateY(12px);transition:.18s}.h-toast.on{opacity:1;transform:none}
 .h-gap{position:absolute;left:24px;top:84px;font-size:16px;line-height:1.35}
-#pad{display:none}#pad button{pointer-events:auto;position:absolute;bottom:64px;width:76px;height:76px;padding:0;background:#2a1a12b0;font-size:30px}
-#pad #sh{right:20px;bottom:100px;width:104px;height:104px;border-radius:50%;background:#d4145fd0;font-size:24px}
-@media(pointer:coarse){#pad{display:block}.keys{display:none}}
+#pad{display:none}
+
 @media(max-width:600px){.h-pos{font-size:52px}.h-gap{top:156px}.h-spd{font-size:44px}.h-line{top:78px;left:24px;width:calc(100vw - 170px);transform:none}}
 #end{position:fixed;inset:0;display:grid;place-items:center;background:#1d0f0980;overflow:auto}
 #end>div{width:min(520px,92vw);background:var(--lime);color:var(--soil);border-radius:10px;padding:20px 26px}
@@ -49,29 +49,56 @@ kbd{font:700 16px Khand,sans-serif;background:var(--lime);color:var(--soil);bord
 .it button{font-size:18px;min-height:44px;min-width:92px;padding:4px 12px}#shop button:disabled{background:#2a1a1218;color:#2a1a12b0;cursor:default}
 .sw{width:16px;height:16px;border-radius:50%;border:1px solid #2a1a1255}.lv{display:block;height:6px;border-radius:3px;background:#2a1a1222;margin-top:4px;overflow:hidden}.lv i{display:block;height:100%;background:var(--saf)}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:12px}.names label{font-size:14px}.names input{width:100%;min-height:44px;font:600 18px Mukta,sans-serif;color:inherit;background:#fff;border:1px solid #2a1a1266;border-radius:6px;padding:4px 10px;user-select:text;-webkit-user-select:text}
-#quit{position:absolute;right:24px;top:106px;pointer-events:auto;font-size:18px;padding:2px 14px;min-height:44px;background:#2a1a12cc}
-@media(max-width:700px){#vil{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto;touch-action:pan-x}#shop{top:42vh;width:100vw}}
+@media(max-width:700px) and (orientation:portrait){#vil{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto;touch-action:pan-x}#shop{top:42vh;width:100vw}}
 #credit{margin-top:12px;font-size:14px;color:#ffcf8a}#cap{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:92vw;padding:3px 18px;border-radius:6px;background:#2a1a12cc;font:700 clamp(20px,2.4vw,28px)/1.3 Khand,Mukta,sans-serif;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}#cap.on{opacity:1}
 #skip{position:fixed;right:24px;bottom:24px;background:#2a1a12cc}#tag{position:fixed;left:24px;top:18px;font:700 34px/1 Khand,sans-serif;padding:8px 18px 4px;background:var(--gulal);border-radius:6px}
 #end.side{place-items:center end;padding:0 4vw;background:none}#end.side>div{width:min(400px,92vw)}
 .split #hud{right:50%;border-right:2px solid #1d0f09}.split #hud1{left:50%}.split #cap{bottom:128px}#best{margin-bottom:12px}.split .h-line{width:38%;top:30px}.split .h-stam{width:38%}.split .h-msg{font-size:90px}.split .h-toast{font-size:30px}
-@media(max-width:700px){#cap{bottom:auto;top:186px}#end.side{place-items:end center;padding:0 0 16px}}
+@media(max-width:700px) and (orientation:portrait){#cap{bottom:auto;top:186px}#end.side{place-items:end center;padding:0 0 16px}}
+/* phones and tablets: thumbs at the bottom corners, readings where no thumb covers them */
+@media(pointer:coarse){
+:root{--l:max(14px,env(safe-area-inset-left));--r:max(14px,env(safe-area-inset-right));--t:max(10px,env(safe-area-inset-top));--b:max(18px,env(safe-area-inset-bottom))}
+.keys,.lg{display:none}#menu #fs1{background:#2a1a12cc;border:2px solid #ffcf8a}.tch{display:block}#ctl svg{display:block}#ctl button{padding:0;width:48px;height:44px;display:grid;place-items:center;font-size:17px}#ctl .off{opacity:.45}
+#ctl{flex-direction:row;right:var(--r);top:calc(var(--t) + 38px)}
+#pad{display:block}#pad>*{pointer-events:auto;position:absolute;touch-action:none}
+#steer{left:var(--l);bottom:var(--b);width:204px;height:104px;border-radius:52px;background:#2a1a12a0;display:grid;grid-template-columns:1fr 1fr;place-items:center;font-size:34px;overflow:hidden}#steer span{width:100%;height:100%;display:grid;place-items:center}#steer[data-on="-1"] span:first-child,#steer[data-on="1"] span:last-child{background:#ff7a12b0}
+#pad button{padding:0;border-radius:50%}#sh{right:var(--r);bottom:var(--b);width:116px;height:116px;background:#d4145fd8;font-size:28px}#sh:active{background:#ff4a94}#brk{width:78px;height:78px;background:#2a1a12b8;font-size:19px}#brk:active{background:#ff7a12}
+.h-pos{left:var(--l);top:var(--t);font-size:46px}.h-pos small{font-size:22px}.h-time{right:var(--r);top:var(--t);font-size:30px}.h-gap{left:var(--l);top:calc(var(--t) + 46px);font-size:15px}
+.h-toast{font-size:25px}.h-msg{font-size:88px}#cap{bottom:auto;font-size:20px;width:max-content;max-width:86vw}#skip{right:var(--r);bottom:var(--b)}#tag{left:var(--l);top:var(--t)}
+#menu{overflow-y:auto;touch-action:pan-y;justify-content:flex-start;padding:var(--t) var(--r) var(--b) var(--l)}#menu>:first-child{margin-top:auto}#fsn{background:#2a1a12e6;border-radius:6px;padding:8px 12px;margin:12px 0 0}
+#end{touch-action:pan-y;padding:var(--t) var(--r) var(--b) var(--l)}#shop{padding-right:var(--r);padding-bottom:var(--b)}
+}
+@media(pointer:coarse) and (orientation:portrait){
+.h-line{top:calc(var(--t) + 96px);left:var(--l);right:var(--r);width:auto;transform:none}.h-gap{max-width:46vw}
+#cap{top:calc(var(--t) + 118px)}.h-toast{top:calc(var(--t) + 168px)}.h-msg{top:30%}
+#brk{right:calc(var(--r) + 19px);bottom:calc(var(--b) + 128px)}.h-stam{left:var(--l);bottom:calc(var(--b) + 114px);width:204px;transform:none;font-size:14px}.h-spd{left:var(--l);right:auto;bottom:calc(var(--b) + 156px);font-size:44px}
+#menu{background:linear-gradient(0deg,#1d0f09f7 0,#1d0f09d9 52%,#0000 82%)}#menu h1{font-size:15vw}#menu .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}#menu .row button{padding:6px 8px;font-size:20px}#go,#fs1{grid-column:1/-1}#go{min-height:56px}#menu #tips{font-size:15px;line-height:1.35}
+}
+@media(pointer:coarse) and (orientation:landscape){
+.h-line{top:calc(var(--t) + 10px);width:38vw}#cap{top:calc(var(--t) + 90px);max-width:60vw}.h-toast{top:calc(var(--t) + 130px)}.h-gap{max-width:calc(100vw - 270px)}.h-msg{top:32%}
+#brk{right:calc(var(--r) + 130px);bottom:var(--b)}.h-stam{bottom:calc(var(--b) - 6px);width:26vw;font-size:13px;line-height:1.3}.h-spd{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--b) + 28px);font-size:38px}
+#menu{background:linear-gradient(90deg,#1d0f09f2 0,#1d0f09c0 45%,#1d0f0930 80%)}#menu h1{font-size:min(15vh,64px)}#menu p{margin:2px 0 8px}#vil{margin-bottom:10px;max-width:none}#vil button{padding:5px 10px}#vil b{font-size:20px}#vil span{font-size:14px}#menu .row button{padding:4px 16px;font-size:19px;min-height:44px}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:480px){
+#tips{display:none}#credit{margin-top:6px}#end>div{padding:10px 18px}#end h2{font-size:30px;margin:0}#end table{font-size:15px;margin:2px 0 8px}#end td{padding:1px 4px}#end .row button{min-height:44px;font-size:19px;padding:4px 18px}#shop{width:min(400px,54vw)}#shop header{padding:8px 0}
+}
 [hidden]{display:none!important}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head><body>
 <div id="hud" hidden>
  <div id="pos" class="h-pos num"></div><div id="line" class="h-line"></div><div id="time" class="h-time num"></div>
- <button id="view">View: TPP</button><button id="quit">Leave race</button><div id="msg" class="h-msg" aria-live="assertive"></div><div id="toast" class="h-toast" role="status"></div><div id="gap" class="h-gap"></div>
+ <div id="ctl"><button id="view" aria-label="Change view"><span class="lg">View: </span><span id="vt">TPP</span></button><button id="snd" class="tch" aria-label="Sound on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8c2 2 2 6 0 8M18.500 5.500c3.500 3.500 3.500 9.500 0 13"/></svg></button><button id="fs2" class="tch" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="quit" aria-label="Leave race"><span class="lg">Leave race</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="msg" class="h-msg" aria-live="assertive"></div><div id="toast" class="h-toast" role="status"></div><div id="gap" class="h-gap"></div>
  <div id="stam" class="h-stam"><div><i></i></div><span>Bulls' stamina</span></div><div id="spd" class="h-spd num"></div>
- <div id="pad"><button id="lt" style="left:16px" aria-label="Steer left">◀</button><button id="rt" style="left:104px" aria-label="Steer right">▶</button><button id="sh">हुर्र!</button></div>
+ <div id="pad"><div id="steer" role="group" aria-label="Steer"><span>◀</span><span>▶</span></div><button id="brk">थांब</button><button id="sh">हुर्र!</button></div>
 </div>
 <div id="tag" hidden>Replay</div><div id="cap" lang="mr" aria-live="polite"></div><button id="skip" hidden>Skip</button>
 <div id="menu"><h1>बैलगाडा शर्यत</h1>
  <p id="where"></p>
- <p>Call the bulls for a burst of speed, grab jaggery (गूळ) for stamina, and tuck in behind a rival to go faster. Press W (or tap हुर्र!) just as the count ends for a flying start.</p>
+ <p id="tips">Call the bulls for a burst of speed, grab jaggery (गूळ) for stamina, and tuck in behind a rival to go faster. Press W (or tap हुर्र!) just as the count ends for a flying start.</p>
  <div id="vil"></div>
- <div class="row"><button id="go" disabled>Loading…</button><button id="trial">Time trial</button><button id="two">Two players</button><button id="shopb">Bulls and cart</button></div>
+ <div class="row"><button id="go" disabled>Loading…</button><button id="trial">Time trial</button><button id="two">Two players</button><button id="shopb">Bulls and cart</button><button id="fs1" class="tch">Full screen</button></div>
+ <p id="fsn" hidden>To play full screen on this phone, open the browser's share menu, choose "Add to Home Screen", then start the game from the new icon.</p>
  <div class="keys"><span><kbd>W</kbd>gallop</span><span><kbd>A</kbd><kbd>D</kbd>steer</span><span><kbd>S</kbd>rein in</span><span><kbd>Space</kbd>call the bulls</span><span><kbd>C</kbd>TPP / FPP</span><span><kbd>M</kbd>sound</span><span><kbd>Esc</kbd>leave race</span><span id="p2k">Player 2: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>drive <kbd>Enter</kbd>call <kbd>/</kbd>view</span></div>
  <small id="credit">Race commentary: P3 Live</small>
 </div>
@@ -746,10 +773,10 @@ function setMode(m){mode=m;humans=m==='two'?2:1;who=0;for(const c of all){c.off=
 /* ---------- camera, input, HUD ---------- */
 const keys={};let lookX0=0,lookY0=0,drag=null;const cp=V(),ct=V(),CS=[0,1].map(()=>[V(),V()]);
 function camera(dt){const c=me(),p=c.root.position,view=views[who],[cpS,ctS]=CS[who],W=innerWidth/(split()?2:1),lookX=who?0:lookX0,lookY=who?0:lookY0;cam.aspect=W/innerHeight;if(state!=='menu')cam.clearViewOffset();
- if(state==='menu'){const a=2.62+(calm?0:sin(clock*.12)*.35);cp.set(p.x+sin(a)*7.2,p.y+1.75,p.z+cos(a)*7.2);ct.set(p.x+.2,p.y+.55,p.z+1);cam.fov=innerWidth<innerHeight?68:48;const w=innerWidth,h=innerHeight;if($('shop').hidden)w>700?cam.setViewOffset(w,h,-w*.17,h*.17,w,h):cam.setViewOffset(w,h,0,h*.2,w,h);else w>700?cam.setViewOffset(w,h,210,h*.04,w,h):cam.setViewOffset(w,h,0,h*.27,w,h)}
+ if(state==='menu'){const a=2.62+(calm?0:sin(clock*.12)*.35);cp.set(p.x+sin(a)*7.2,p.y+1.75,p.z+cos(a)*7.2);ct.set(p.x+.2,p.y+.55,p.z+1);cam.fov=innerWidth<innerHeight?68:48;const w=innerWidth,h=innerHeight;const wide=w>700||w>h;if($('shop').hidden)wide?cam.setViewOffset(w,h,-w*.17,h*.17,w,h):cam.setViewOffset(w,h,0,h*.2,w,h);else wide?cam.setViewOffset(w,h,min(210,w*.25),h*.04,w,h):cam.setViewOffset(w,h,0,h*.27,w,h)}
  else if(state==='parade'){const f=ss(0,1,paraT/6.5);cp.set(lerp(9.5,-8,f),p.y+lerp(1.5,2.6,f),lerp(-4,-8.5,f));ct.set(lerp(1,-1.5,f),p.y+1,p.z+1.5);cam.fov=54}
  else if(state==='replay'){const q=carts[humans>1&&(carts[1].fin||1e9)<(carts[0].fin||1e9)?1:0],e=at(q.u>0?-11.8:11.8,L+2.6);cp.set(e.x,e.y+1.5,e.z);ct.copy(q.root.position);ct.y+=1.1;ct.z=lerp(ct.z,-L,.12);cam.fov=W<innerHeight?50:27}
- else if(state==='prize'||state==='crown'){const o=at(0,PZ),a=PI+(calm?.25:.42*sin(uT.value*.22)),r=W<innerHeight?13:8.6;cp.set(o.x+sin(a)*r,o.y+2.5,o.z+cos(a)*r);ct.set(o.x,o.y+1.25,o.z);cam.fov=52;W>700?cam.setViewOffset(W,innerHeight,W*.13,0,W,innerHeight):cam.setViewOffset(W,innerHeight,0,innerHeight*.16,W,innerHeight)}
+ else if(state==='prize'||state==='crown'){const o=at(0,PZ),a=PI+(calm?.25:.42*sin(uT.value*.22)),r=W<innerHeight?13:8.6;cp.set(o.x+sin(a)*r,o.y+2.5,o.z+cos(a)*r);ct.set(o.x,o.y+1.25,o.z);cam.fov=52;W>700||W>innerHeight?cam.setViewOffset(W,innerHeight,W*.13,0,W,innerHeight):cam.setViewOffset(W,innerHeight,0,innerHeight*.16,W,innerHeight)}
  else if(view){const s=sin(c.cy),k=cos(c.cy),run=clamp(c.v/11,0,1),bob=calm?0:run*.022*sin(c.ph*2*PI),b=AX-.3;cp.set(p.x-b*s,p.y+2.17+bob-b*sin(c.kp)-.1*c.jolt*c.jolt,p.z+b*k);const a=lerp(c.cy,c.h,.55)+lookX,pt=-.24+lookY;ct.set(cp.x+sin(a)*10,cp.y+pt*10,cp.z-cos(a)*10);cam.fov=76+run*5}
  else{const a=lerp(yawAt(c.d+6),c.cy,.6)+lookX,s=sin(a),k=cos(a);const back=8.3+c.v*.09,up=max(.8,3.25+lookY*-5);cp.set(p.x-back*s,p.y+up,p.z+back*k);const m=ground(c.u-back*s,c.d-back*k)+.8;cp.y=max(cp.y,m);ct.set(p.x+5*s,p.y+1.15,p.z-5*k);cam.fov=58+c.v*.75+(c.boost>0?4:0)}
  if(W<innerHeight&&race1P())cam.fov+=12;
@@ -757,14 +784,23 @@ function camera(dt){const c=me(),p=c.root.position,view=views[who],[cpS,ctS]=CS[
  cam.near=view&&race1P()?.08:.25;cam.position.copy(cpS);cam.up.set(0,1,0);cam.lookAt(ctS);cam.updateProjectionMatrix();if(!drag&&!who){lookX0*=exp(-dt*3);lookY0*=exp(-dt*3)}
  sky.position.copy(cam.position);const fx=state==='replay'?p.x:p.x-sin(-c.h)*8,fz=state==='parade'||state==='prize'||state==='crown'||state==='replay'?p.z:p.z-10;sun.target.position.set(fx,p.y,fz);sun.position.copy(sun.target.position).addScaledVector(sunDir,80)}
 const race1P=()=>state==='race'||state==='count'||state==='end';
-const setView=(p=0)=>{views[p]^=1;snap=[1,1];if(!p)$('view').textContent='View: '+(views[0]?'FPP':'TPP')};
+const setView=(p=0)=>{views[p]^=1;snap=[1,1];if(!p)$('vt').textContent=views[0]?'FPP':'TPP'};
 const mute=()=>{muted=!muted;if(muted)self.speechSynthesis?.cancel();if(master)master.gain.value=muted?0:.8};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Escape'){if(state!=='menu')leave();else if(!$('shop').hidden)shop(false)}if(/^(Arrow|Space)/.test(e.code)&&(state==='race'||state==='count'))e.preventDefault();if(e.repeat)return;keys[e.code]=1;if((state==='parade'||state==='replay')&&!/^(Escape|KeyM|KeyC|Tab|Shift.*|Alt.*|Control.*|Meta.*)$/.test(e.code)&&e.target.tagName!=='BUTTON'){e.preventDefault();return skip()}const two=humans>1;if((two?/^(KeyW|Space)$/:/^(KeyW|ArrowUp|Space)$/).test(e.code))tapStart(carts[0]);if(e.code==='Space')shout(carts[0]);if(two){if(/^(ArrowUp|Enter|ShiftRight)$/.test(e.code))tapStart(carts[1]);if(/^(Enter|ShiftRight)$/.test(e.code))shout(carts[1]);if(e.code==='Slash'){e.preventDefault();if(race1P())setView(1)}}if(e.code==='KeyC'&&race1P())setView();if(e.code==='KeyM')mute()});
 addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 R.domElement.addEventListener('pointerdown',e=>{if(state==='parade'||state==='replay')return skip();drag=[e.clientX,e.clientY]});addEventListener('pointermove',e=>{if(!drag)return;lookX0=clamp(lookX0+(e.clientX-drag[0])*.005,-2.8,2.8);lookY0=clamp(lookY0-(e.clientY-drag[1])*.004,-.6,.6);drag=[e.clientX,e.clientY]});for(const t of['pointerup','pointercancel'])addEventListener(t,()=>drag=null);
-$('view').onclick=e=>{setView();e.target.blur()};
-for(const[id,k]of[['lt','KeyA'],['rt','KeyD']]){$(id).onpointerdown=()=>keys[k]=1;for(const t of['pointerup','pointerleave','pointercancel'])$(id).addEventListener(t,()=>keys[k]=0)}$('sh').onpointerdown=()=>{tapStart(carts[0]);shout(carts[0])};
+$('view').onclick=()=>{setView();$('view').blur()};
+// touch: one steering pad (slide the thumb across it), brake, call
+{const p=$('steer'),set=x=>{const a=x===null?0:x<0?-1:1;keys.KeyA=a<0;keys.KeyD=a>0;p.dataset.on=a};const go=e=>{const b=p.getBoundingClientRect();set(e.clientX-b.left-b.width/2)};let id=null;p.onpointerdown=e=>{id=e.pointerId;p.setPointerCapture(id);go(e)};p.onpointermove=e=>{if(e.pointerId===id)go(e)};p.onpointerup=p.onpointercancel=p.onlostpointercapture=e=>{if(e.pointerId===id){id=null;set(null)}};
+ const b=$('brk');b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.KeyS=1};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.KeyS=0}
+$('sh').onpointerdown=()=>{tapStart(carts[0]);shout(carts[0])};
 const touch=matchMedia('(pointer:coarse)').matches;
+if(touch)addEventListener('contextmenu',e=>e.preventDefault()); // a long press must not open a menu mid-race
+// full screen. iPhone Safari has no such call for a page: explain the home-screen route there
+const alone=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+async function fullscreen(){const d=document,r=d.documentElement;try{if(fsEl())await(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const f=r.requestFullscreen||r.webkitRequestFullscreen;if(!f)throw 0;await f.call(r,{navigationUI:'hide'})}}catch{$('fsn').hidden=false;if(state!=='menu')toastTo('Full screen: see the menu',0)}}
+for(const t of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(t,()=>{$('fs1').textContent=fsEl()?'Exit full screen':'Full screen';size()});
+$('fs1').onclick=$('fs2').onclick=fullscreen;if(alone)$('fs1').hidden=$('fs2').hidden=true;$('snd').onclick=()=>{mute();$('snd').classList.toggle('off',muted)};
 function drive(){if(AUTO)return;const k=(...a)=>a.some(x=>keys[x]),one=humans<2;for(const c of carts.slice(0,humans)){if(c.fin)continue;const p=c.i;c.brake=p?k('ArrowDown'):k('KeyS',one&&'ArrowDown');c.throttle=p?k('ArrowUp'):k('KeyW',one&&'ArrowUp')||touch;c.steer=(p?k('ArrowRight'):k('KeyD',one&&'ArrowRight'))-(p?k('ArrowLeft'):k('KeyA',one&&'ArrowLeft'))}}
 const fmt=t=>`${floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
 const h=(id,p=who)=>$(id+(p||'')),toastT=[0,0];
