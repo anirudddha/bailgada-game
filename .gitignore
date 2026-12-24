@@ -1,0 +1,7 @@
+# third-party race recordings: keep out until P3 Live gives permission
+*.mp3
+commentary.js
+
+.DS_Store
+.vscode/
+.env*
