@@ -1,6 +1,5 @@
-# third-party race recordings: keep out until P3 Live gives permission
+# original race recordings: the game only needs commentary.js
 *.mp3
-commentary.js
 
 .DS_Store
 .vscode/
