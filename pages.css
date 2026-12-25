@@ -8,3 +8,4 @@ h1,h2{font-family:Khand,Mukta,sans-serif;line-height:1.1;margin:1.5em 0 .3em}h1{
 p,ul,table{margin:0 0 1em}li{margin:.3em 0}a{color:var(--gulal)}img{width:100%;height:auto;border-radius:8px;display:block;margin:0 0 1em}
 .t{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid #2a1a1233}
 .play{display:inline-block;background:var(--gulal);color:#fff;font:700 24px/1 Khand,sans-serif;padding:15px 28px 11px;border-radius:6px;text-decoration:none}
+.v{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}figure{margin:0}figure img{margin:0 0 .4em}figcaption{font-size:16px;line-height:1.45}
