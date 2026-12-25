@@ -82,6 +82,7 @@ kbd{font:700 16px Khand,sans-serif;background:var(--lime);color:var(--soil);bord
 @media(pointer:coarse) and (orientation:landscape) and (max-height:480px){
 #tips{display:none}#credit{margin-top:6px}#end>div{padding:10px 18px}#end h2{font-size:30px;margin:0}#end table{font-size:15px;margin:2px 0 8px}#end td{padding:1px 4px}#end .row button{min-height:44px;font-size:19px;padding:4px 18px}#shop{width:min(400px,54vw)}#shop header{padding:8px 0}
 }
+#wide{width:min(400px,88vw);border:0;border-radius:10px;padding:20px 24px;background:var(--lime);color:var(--soil);font-size:17px}#wide::backdrop{background:#1d0f09b8}#wide h2{margin:0;font-size:34px;line-height:1.05;color:var(--gulal)}#wide p{margin:8px 0 16px}#wide button{width:100%}#wno{background:#5a3a26;margin-top:10px}#wide svg{display:block;width:84px;height:60px;margin:0 auto 10px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
@@ -97,11 +98,12 @@ kbd{font:700 16px Khand,sans-serif;background:var(--lime);color:var(--soil);bord
  <p id="where"></p>
  <p id="tips">Call the bulls for a burst of speed, grab jaggery (गूळ) for stamina, and tuck in behind a rival to go faster. Press W (or tap हुर्र!) just as the count ends for a flying start.</p>
  <div id="vil"></div>
- <div class="row"><button id="go" disabled>Loading…</button><button id="trial">Time trial</button><button id="two">Two players</button><button id="shopb">Bulls and cart</button><button id="fs1" class="tch">Full screen</button></div>
+ <div class="row"><button id="go" disabled>Loading…</button><button id="trial">Time trial</button><button id="two">Two players</button><button id="shopb">Bulls and cart</button><button id="fs1" class="tch">Full screen, sideways</button></div>
  <p id="fsn" hidden>To play full screen on this phone, open the browser's share menu, choose "Add to Home Screen", then start the game from the new icon.</p>
  <div class="keys"><span><kbd>W</kbd>gallop</span><span><kbd>A</kbd><kbd>D</kbd>steer</span><span><kbd>S</kbd>rein in</span><span><kbd>Space</kbd>call the bulls</span><span><kbd>C</kbd>TPP / FPP</span><span><kbd>M</kbd>sound</span><span><kbd>Esc</kbd>leave race</span><span id="p2k">Player 2: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>drive <kbd>Enter</kbd>call <kbd>/</kbd>view</span></div>
  <small id="credit">Race commentary: P3 Live</small>
 </div>
+<dialog id="wide" aria-labelledby="wh"><svg viewBox="0 0 84 60" aria-hidden="true"><rect x="6" y="6" width="26" height="46" rx="4" opacity=".4"/><rect x="34" y="28" width="46" height="26" rx="4"/><path d="M42 8c10 0 16 4 18 12M54 15l6 6 6-6"/></svg><h2 id="wh">Play sideways, full screen?</h2><p>You see more of the road and your thumbs have more room. Cancel to carry on as you are.</p><button id="wyes">Play sideways</button><button id="wno">Cancel</button></dialog>
 <div id="shop" hidden><header><h2>Bulls and cart</h2><b id="cash"></b><button id="done">Done</button></header>
  <div class="names"><label>Left bull<input id="n0" maxlength="12" autocomplete="off"></label><label>Right bull<input id="n1" maxlength="12" autocomplete="off"></label></div>
  <div id="stock"></div></div>
@@ -798,9 +800,15 @@ const touch=matchMedia('(pointer:coarse)').matches;
 if(touch)addEventListener('contextmenu',e=>e.preventDefault()); // a long press must not open a menu mid-race
 // full screen. iPhone Safari has no such call for a page: explain the home-screen route there
 const alone=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
-async function fullscreen(){const d=document,r=d.documentElement;try{if(fsEl())await(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const f=r.requestFullscreen||r.webkitRequestFullscreen;if(!f)throw 0;await f.call(r,{navigationUI:'hide'})}}catch{$('fsn').hidden=false;if(state!=='menu')toastTo('Full screen: see the menu',0)}}
-for(const t of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(t,()=>{$('fs1').textContent=fsEl()?'Exit full screen':'Full screen';size()});
-$('fs1').onclick=$('fs2').onclick=fullscreen;if(alone)$('fs1').hidden=$('fs2').hidden=true;$('snd').onclick=()=>{mute();$('snd').classList.toggle('off',muted)};
+const FS=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen,IOS="Turn your phone sideways. To hide the address bar too, open the browser's share menu, choose \"Add to Home Screen\", then start the game from the new icon.";
+const hint=t=>{$('fsn').textContent=t;$('fsn').hidden=false;if(state!=='menu')toastTo('Turn your phone sideways',0)};
+async function fullscreen(){const d=document;if(fsEl())return(d.exitFullscreen||d.webkitExitFullscreen).call(d);if(!FS)return hint(IOS);
+ try{await FS.call(d.documentElement,{navigationUI:'hide'})}catch{return hint(IOS)}
+ try{await screen.orientation.lock('landscape')}catch{if(innerHeight>innerWidth)hint('Turn your phone sideways. If the picture stays upright, switch off rotation lock.')}} // leaving full screen releases the lock
+for(const t of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(t,()=>{$('fs1').textContent=fsEl()?'Exit full screen':'Full screen, sideways';if(!fsEl())$('fsn').hidden=true;size()});
+$('fs1').onclick=$('fs2').onclick=fullscreen;$('wno').onclick=()=>$('wide').close();$('wyes').onclick=()=>{$('wide').close();fullscreen()};
+if(touch&&!alone&&!AUTO){if(!FS){$('wh').textContent='Better sideways';$('wide').querySelector('p').textContent=IOS;$('wyes').hidden=true;$('wno').textContent='OK'}$('wide').showModal()}
+if(alone)$('fs1').hidden=$('fs2').hidden=true;$('snd').onclick=()=>{mute();$('snd').classList.toggle('off',muted)};
 function drive(){if(AUTO)return;const k=(...a)=>a.some(x=>keys[x]),one=humans<2;for(const c of carts.slice(0,humans)){if(c.fin)continue;const p=c.i;c.brake=p?k('ArrowDown'):k('KeyS',one&&'ArrowDown');c.throttle=p?k('ArrowUp'):k('KeyW',one&&'ArrowUp')||touch;c.steer=(p?k('ArrowRight'):k('KeyD',one&&'ArrowRight'))-(p?k('ArrowLeft'):k('KeyA',one&&'ArrowLeft'))}}
 const fmt=t=>`${floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
 const h=(id,p=who)=>$(id+(p||'')),toastT=[0,0];
