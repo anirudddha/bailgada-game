@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Bailgada Sharyat</title>
 <meta name="claude:search" content="A 3D bullock cart racing game set in rural Maharashtra. Race a pair of bulls against five rival carts through a season of five villages, from a misty riverbank to a night final, winning prize money for training, new bulls and cart decoration. Includes a time trial against your own ghost, a two-player split screen, Marathi race commentary and a prize ceremony, in third-person and first-person views. Also known as bailgada sharyat or bull cart racing game.">
+<meta name="description" content="Free 3D bullock cart racing game set in the villages of Maharashtra. Race your bulls through five villages, win prize money and train your pair."><meta name="google-adsense-account" content="ca-pub-7569563521557166"><link rel="canonical" href="https://bailgada.online/">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Bailgada"><meta name="theme-color" content="#1d0f09">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@500;700&family=Mukta:wght@400;600&display=swap">
@@ -83,6 +84,7 @@ kbd{font:700 16px Khand,sans-serif;background:var(--lime);color:var(--soil);bord
 #tips{display:none}#credit{margin-top:6px}#end>div{padding:10px 18px}#end h2{font-size:30px;margin:0}#end table{font-size:15px;margin:2px 0 8px}#end td{padding:1px 4px}#end .row button{min-height:44px;font-size:19px;padding:4px 18px}#shop{width:min(400px,54vw)}#shop header{padding:8px 0}
 }
 #wide{width:min(400px,88vw);border:0;border-radius:10px;padding:20px 24px;background:var(--lime);color:var(--soil);font-size:17px}#wide::backdrop{background:#1d0f09b8}#wide h2{margin:0;font-size:34px;line-height:1.05;color:var(--gulal)}#wide p{margin:8px 0 16px}#wide button{width:100%}#wno{background:#5a3a26;margin-top:10px}#wide svg{display:block;width:84px;height:60px;margin:0 auto 10px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#credit a{color:inherit;display:inline-block;padding:6px 0 6px 14px}
 [hidden]{display:none!important}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
@@ -101,7 +103,7 @@ kbd{font:700 16px Khand,sans-serif;background:var(--lime);color:var(--soil);bord
  <div class="row"><button id="go" disabled>Loading…</button><button id="trial">Time trial</button><button id="two">Two players</button><button id="shopb">Bulls and cart</button><button id="fs1" class="tch">Full screen, sideways</button></div>
  <p id="fsn" hidden>To play full screen on this phone, open the browser's share menu, choose "Add to Home Screen", then start the game from the new icon.</p>
  <div class="keys"><span><kbd>W</kbd>gallop</span><span><kbd>A</kbd><kbd>D</kbd>steer</span><span><kbd>S</kbd>rein in</span><span><kbd>Space</kbd>call the bulls</span><span><kbd>C</kbd>TPP / FPP</span><span><kbd>M</kbd>sound</span><span><kbd>Esc</kbd>leave race</span><span id="p2k">Player 2: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>drive <kbd>Enter</kbd>call <kbd>/</kbd>view</span></div>
- <small id="credit">Race commentary: P3 Live</small>
+ <small id="credit">Race commentary: P3 Live <a href="how-to-play.html">How to play</a> <a href="bailgada-sharyat.html">About the sport</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></small>
 </div>
 <dialog id="wide" aria-labelledby="wh"><svg viewBox="0 0 84 60" aria-hidden="true"><rect x="6" y="6" width="26" height="46" rx="4" opacity=".4"/><rect x="34" y="28" width="46" height="26" rx="4"/><path d="M42 8c10 0 16 4 18 12M54 15l6 6 6-6"/></svg><h2 id="wh">Play sideways, full screen?</h2><p>You see more of the road and your thumbs have more room. Cancel to carry on as you are.</p><button id="wyes">Play sideways</button><button id="wno">Cancel</button></dialog>
 <div id="shop" hidden><header><h2>Bulls and cart</h2><b id="cash"></b><button id="done">Done</button></header>
