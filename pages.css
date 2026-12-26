@@ -41,3 +41,9 @@ body:not(.home) .play{font-size:22px;padding:16px 34px;margin:4px 0 8px}
 footer{background:var(--gulal) url(toran.svg) 50% -8px/120px 84px repeat-x;text-align:center;padding:124px 20px 40px}footer p{margin:40px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}footer p a{color:#fff;font-weight:600;padding:8px 0;text-decoration:none}footer p a:hover{text-decoration:underline}
 @media(max-width:700px){.shout{grid-template-columns:1fr;gap:48px}.hero nav{gap:0 24px}.scene .village{height:200px;background-size:1333px 200px;width:calc(100% + 1333px);animation-name:go2}.season li{padding-block:16px 14px}}@keyframes go2{to{transform:translateX(-1333px)}}
 @media(max-height:480px){.hero{height:max(100svh,360px)}.hero::before{height:42px;background-size:60px 42px;background-position:50% -4px}.hero nav{padding-top:32px;font-size:16px}.hero nav a{padding:3px 0}.hero h1{font-size:74px;line-height:1.1}.hero p{font-size:16px;margin-bottom:8px}.play{font-size:22px;padding:13px 34px}.cart{width:270px;bottom:8px;left:78%}.scene .track{height:60px}.scene .village{bottom:54px;height:150px;background-size:1000px 150px;width:calc(100% + 1000px);animation-name:go3}.scene .near{bottom:58px}.scene .far{bottom:60px}}@keyframes go3{to{transform:translateX(-1000px)}}
+
+/* links between the reading pages */
+.read{padding:0 var(--g) clamp(50px,8vw,100px)}.read h2{font-size:clamp(34px,4vw,52px);margin:0 0 .4em}.read ul{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:60px}.read li{margin:0;break-inside:avoid;border-top:2px solid #4a0d2b24}.read a{display:block;padding:14px 0;font-weight:800;font-size:20px}
+.more a{font-weight:600}.end{margin-top:3em;border-top:2px solid #4a0d2b24;padding-top:1em}.end a{display:inline-block;padding:6px 18px 6px 0}
+body:not(.home) h3{font-size:25px;margin:1.2em 0 .3em}
+.kind{padding-top:0}.kind p{font-size:20px;max-width:62ch;margin:0}

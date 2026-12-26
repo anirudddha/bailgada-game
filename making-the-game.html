@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How the game was made | Bailgada Sharyat</title>
+<meta name="description" content="How a 3D bullock cart race runs in a browser with no 3D model files: bulls built from code, six carts on one track and a race that tests itself."><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-7569563521557166"><link rel="canonical" href="https://bailgada.online/making-the-game">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Mukta:wght@400;600;800&display=swap"><link rel="stylesheet" href="pages.css"></head>
+<body><nav><a href="./">बैलगाडा शर्यत</a><a href="how-to-play.html">How to play</a><a href="village-guide.html">Villages</a><a href="khillar-bulls.html">Bulls</a><a href="bailgada-sharyat.html">The sport</a><a href="race-rules.html">Rules</a><a href="mr.html">मराठी</a><a href="contact.html">Contact</a></nav><main>
+<h1>How the game was made</h1>
+<p>Bailgada Sharyat is a 3D game that runs in an ordinary browser, with nothing to install. The odd part is what is missing: there isn't a single 3D model file in it. The bulls, drivers, carts, villages and weather are all built by code while you see the loading message.</p>
+<h2>Building a bull from code</h2>
+<p>Each bull starts as a list of simple rounded shapes: a barrel for the ribs, a lump for the hump, tapering rods for the legs. The game blends them together, as if they were soft clay, and wraps one smooth skin around the result. That is what the message "Waking the bulls…" is about.</p>
+<p>It makes more than one version of every bull. The detailed one is for animals close to the camera, and a simpler one is for those further away. Without this, twelve galloping bulls would be too much for many phones.</p>
+<h2>Making them gallop</h2>
+<p>Legs are the hard part. If they only swing to and fro, the feet slide over the ground and the eye notices at once. So the game decides where each hoof should land, then works backwards to find how the joints above it must bend. The hoof beats you hear, and the dust, follow the same rhythm.</p>
+<h2>Five villages from one track</h2>
+<p>All five villages use the same track-building code with different settings: how sharp the bends are, how high the ground climbs, how big the mud patches are, and where the sun is. The jumps and obstacles are shifted and sometimes swapped from left to right, so each place has to be learnt again. You can see the result in the <a href="village-guide.html">village guide</a>.</p>
+<h2>Rivals who race fairly</h2>
+<p>Your five rivals use the same bulls' stamina and the same calls as you. They look about 30 metres ahead, steer round mud and hay, and save stamina for the finish. There is one trick: a rival who falls far behind runs slightly faster, and one far in front eases off a little. It keeps the pack together so that the last stretch matters.</p>
+<h2>A race that checks itself</h2>
+<p>Before a new version goes online, the computer runs a full season by itself with six computer drivers. The check fails if a cart leaves the track, if one jumps where there is no ramp, if a finish time is impossible or if the prize money doesn't add up.</p>
+<h2>Keeping it smooth on phones</h2>
+<p>If the picture starts to stutter, the game lowers its sharpness little by little until it runs smoothly again. While you read the front page, it also quietly gets the game ready, so that it opens quickly when you press Play. It doesn't do that if your phone's Data Saver is on.</p>
+<h2>What it is built with</h2>
+<p>The 3D drawing uses <a href="https://threejs.org/">Three.js</a>, a free library. Everything else is plain web code. The drums, hooves and bells are made by the browser as you play. The commentary is recorded, with credit to P3 Live.</p>
+<h2>Read next</h2>
+<ul class="more"><li><a href="village-guide.html">Village guide: every jump, arch and hay bale</a></li><li><a href="khillar-bulls.html">Racing bulls: Khillar and Dangi</a></li><li><a href="race-rules.html">The official race rules, in plain words</a></li><li><a href="race-words.html">Race words in Marathi and English</a></li><li><a href="mr.html" lang=mr>मराठीत वाचा: खेळ आणि शर्यत</a></li></ul>
+<p class="end"><a href="./">Home</a> <a href="play.html">Play</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p>
+</main></body></html>
